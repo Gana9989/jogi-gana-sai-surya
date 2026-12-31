@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f2" />
+    <script>
+      // Pick a theme before first paint, even if storage is blocked.
+      let preference
+      try {
+        preference = localStorage.getItem('jg-theme')
+      } catch {}
+      const dark = preference
+        ? preference === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#171817' : '#f8f7f2'
+      // Replay on refresh, including section URLs. New direct links still open immediately.
+      const isRefresh = performance.getEntriesByType('navigation')[0]?.type === 'reload'
+      const home = !location.hash || location.hash === '#home'
+      if ((isRefresh || home) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('booting')
+      }
+    </script>
+    <meta
+      name="description"
+      content="Jogi Gana Sai Surya, a Computer Science student in Hyderabad. Explore my work in applied AI, data science and full-stack development, or download my résumé."
+    />
+    <title>Jogi Gana Sai Surya — AI &amp; Full-Stack Developer</title>
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Jogi Gana Sai Surya — AI &amp; Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Explore DataSteps, CareerLens AI, Smart Campus and Smart Parking, four projects by Jogi Gana Sai Surya, a Computer Science student in Hyderabad."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jogi Gana Sai Surya",
+        "description": "Computer Science and Engineering student in Hyderabad working on AI, data science and full-stack applications.",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Pallavi Engineering College" },
+        "knowsAbout": ["Python", "SQL", "TypeScript", "React", "Data science", "Machine learning"],
+        "sameAs": [
+          "https://github.com/Gana9989",
+          "https://www.linkedin.com/in/jogi-gana-sai-surya-b6bb36315/"
+        ]
+      }
+    </script>
+    <link rel="icon" href="./jg.svg" />
+    <link rel="preload" href="./jg-01.webp" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/intro.css" />
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol viewBox="0 0 24 24" id="arrow"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+      <symbol viewBox="0 0 24 24" id="down"><path d="M12 3v18m-8-8 8 8 8-8" /></symbol>
+      <symbol viewBox="0 0 24 24" id="download"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
+      <symbol viewBox="0 0 24 24" id="spin">
+        <path
+          d="M5.8 8C2.7 9 1 10.5 1 12.4c0 2.7 5 5 11 5s11-2.3 11-5c0-2-2.5-3.7-6.3-4.5M9.6 4.7l-4.1 3.2L9 11.5M12 14.7v5.8"
+        />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="globe">
+        <circle cx="12" cy="12" r="10" />
+        <ellipse cx="12" cy="12" rx="4.3" ry="10" />
+        <path d="M2 12h20M4 6.3C8 8 16 8 20 6.3M4 17.7c4-1.7 12-1.7 16 0" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="github">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .95a11.3 11.3 0 0 0-3.58 22c.565.103.772-.246.772-.546l-.014-2.114c-3.144.682-3.807-1.333-3.807-1.333-.514-1.307-1.254-1.655-1.254-1.655-1.026-.7.078-.686.078-.686 1.135.079 1.732 1.164 1.732 1.164 1.008 1.726 2.642 1.228 3.29.94.102-.732.394-1.23.717-1.513-2.51-.286-5.15-1.256-5.15-5.592 0-1.236.44-2.245 1.163-3.036-.117-.286-.504-1.436.111-2.994 0 0 .948-.303 3.108 1.16A10.85 10.85 0 0 1 12 6.366c.96.004 1.922.13 2.823.38 2.158-1.463 3.104-1.16 3.104-1.16.617 1.558.229 2.708.112 2.994.724.79 1.162 1.8 1.162 3.036 0 4.347-2.644 5.303-5.162 5.584.406.35.768 1.04.768 2.097l-.014 3.107c0 .302.204.654.78.544A11.3 11.3 0 0 0 12 .95Z"
+        />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="linkedin">
+        <path
+          fill="currentColor"
+          stroke="none"
+          fill-rule="evenodd"
+          d="M3.2 1.6h17.6a1.6 1.6 0 0 1 1.6 1.6v17.6a1.6 1.6 0 0 1-1.6 1.6H3.2a1.6 1.6 0 0 1-1.6-1.6V3.2a1.6 1.6 0 0 1 1.6-1.6ZM5 9.6h3v9.7H5zM4.7 6.48a1.74 1.74 0 1 0 3.48 0 1.74 1.74 0 1 0-3.48 0Zm5.2 3.12h2.91v1.32h.04c.4-.77 1.39-1.57 2.86-1.57 3.04 0 3.61 2 3.61 4.61v5.34h-3.03v-4.72c0-1.13-.02-2.58-1.57-2.58-1.58 0-1.82 1.23-1.82 2.5v4.8h-3Z"
+        />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="mail">
+        <rect x="2" y="4.5" width="20" height="15" rx="2.2" />
+        <path d="m3 6 9 7 9-7" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="copy">
+        <rect x="8.5" y="8.5" width="12" height="13" rx="2.2" />
+        <path d="M15 5V4.5c0-1.3-.8-2-2-2H5.5c-1.2 0-2 .8-2 2V13c0 1.2.8 2 2 2" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="plus"><path d="M3 12h18M12 3v18" /></symbol>
+    </svg>
+    <dialog id="boot" aria-label="Jogi Gana Sai Surya" data-lenis-prevent autofocus>
+      <div class="boot-stage" aria-hidden="true">
+        <div class="boot-horizon"></div>
+        <div class="boot-grid"></div>
+        <canvas class="boot-stars"></canvas>
+        <div class="boot-grain"></div>
+        <div class="boot-id"><i></i>JG-01</div>
+        <div class="boot-copy">
+          <div class="boot-name">
+            <span data-line="JOGI GANA">JOGI GANA</span>
+            <span data-line="SAI SURYA">SAI SURYA</span>
+          </div>
+          <div class="boot-sub"><span>AI</span><b>•</b><span>DATA SCIENCE</span><b>•</b><span>FULL-STACK DEVELOPMENT</span></div>
+        </div>
+        <div class="boot-cursor"></div>
+        <canvas class="boot-pixels"></canvas>
+        <svg class="boot-heart" viewBox="0 0 11 9"><path /></svg>
+        <div class="boot-progress"><i></i></div>
+      </div>
+      <button class="boot-skip" type="button" aria-keyshortcuts="Escape">
+        Skip Intro <kbd aria-hidden="true">Esc</kbd>
+      </button>
+    </dialog>
+    <script>
+      // Keep the portfolio accessible even if the main bundle is slow or fails.
+      if (document.documentElement.classList.contains('booting')) {
+        const boot = document.getElementById('boot')
+        const bypass = () => document.documentElement.classList.remove('booting')
+        boot.querySelector('button').onclick = bypass
+        const guard = setTimeout(bypass, 4500)
+        boot.addEventListener('ready', () => clearTimeout(guard), { once: true })
+      }
+    </script>
+    <a href="#projects" class="skip">Skip to projects</a>
+    <header class="header">
+      <div class="wrap bar">
+        <a href="#home" class="logo" aria-label="JG — Home">
+          <svg viewBox="0 0 69 36" aria-hidden="true">
+            <g transform="translate(4 0) skewX(-7)" fill="currentColor" stroke="none">
+              <path d="M16 2h9v20q0 13-12.7 13Q0 35 0 23v-1.8h8.8v1.3q0 4.8 3.6 4.8 3.6 0 3.6-5.2Z" />
+              <path
+                d="M58 16v18h-6.1l-.7-3.7q-3.4 4.8-10 4.8c-9.5 0-15.1-7.1-15.1-17C26.1 8 32.6 1 42.8 1c8.2 0 13.9 4.6 15 12h-9.1c-.7-2.8-2.6-4.4-6-4.4-4.9 0-7.3 3.6-7.3 9.6 0 5.7 2.5 9.4 7.5 9.4 3.4 0 6-1.9 6.7-5h-7.4V16Z"
+              />
+              <path fill="#ff561f" d="M59.8 26h8v8h-8z" />
+            </g>
+          </svg>
+        </a>
+        <nav aria-label="Sections" id="navigation">
+          <a href="#home" aria-current="location">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+            <svg class="moon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9.1 9.1 0 1 0 20.9 13.4Z" />
+            </svg>
+            <svg class="sun" aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4.25" />
+              <path
+                d="M12 1.75v2.1m0 16.3v2.1M1.75 12h2.1m16.3 0h2.1M4.8 4.8l1.5 1.5m11.4 11.4 1.5 1.5m-14.4 0 1.5-1.5M17.7 6.3l1.5-1.5"
+              />
+            </svg>
+          </button>
+          <a href="#contact" class="pill ink small"
+            >Let’s talk <svg><use href="#arrow" /></svg
+          ></a>
+          <button class="menu" aria-label="Toggle menu" aria-expanded="false" aria-controls="navigation">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="home" class="hero">
+        <div class="wrap hero-body">
+          <div class="intro">
+            <p class="eyebrow availability">Available for work</p>
+            <h1>
+              <span>Jogi Gana</span> <span>Sai Surya<span class="period">.</span></span>
+            </h1>
+            <p class="summary">
+              I’m a Computer Science student building <strong>AI tools</strong> and
+              <strong>full-stack apps</strong> with Python and TypeScript.
+            </p>
+            <div class="actions">
+              <a href="#projects" class="pill bright"
+                >View projects <svg><use href="#down" /></svg
+              ></a>
+              <a class="pill line" href="./Jogi-Gana-Sai-Surya-Resume.pdf" download
+                >Resume <svg><use href="#download" /></svg
+              ></a>
+            </div>
+          </div>
+          <figure class="desk">
+            <div class="model">
+              <img
+                src="./jg-01.webp"
+                width="1400"
+                height="1400"
+                fetchpriority="high"
+                alt="JG-01, a cream-colored retro computer with a smiling orange pixel face"
+              />
+              <canvas
+                tabindex="-1"
+                aria-label="Rotate the retro computer with the arrow keys. Press Enter to change its face, or Home to reset the view."
+                role="img"
+              ></canvas>
+            </div>
+            <button class="spin" aria-label="Spin the computer and change its expression" disabled>
+              <svg><use href="#spin" /></svg><span>Drag to rotate</span>
+            </button>
+          </figure>
+        </div>
+        <div class="wrap base">
+          <div class="socials">
+            <a
+              href="https://github.com/Gana9989"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              ><svg><use href="#github" /></svg
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/jogi-gana-sai-surya-b6bb36315/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              ><svg><use href="#linkedin" /></svg
+            ></a>
+            <a href="mailto:jogigana18@gmail.com" aria-label="Email Jogi"
+              ><svg><use href="#mail" /></svg
+            ></a>
+          </div>
+          <a href="#projects" class="explore eyebrow"><span class="mouse"></span>Scroll to explore</a>
+          <div class="location">
+            <svg><use href="#globe" /></svg> Hyderabad, IN <span></span><time id="clock"></time>
+          </div>
+        </div>
+      </section>
+      <section id="projects" aria-labelledby="projects-title" class="wrap block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow kicker">01 / Projects</p>
+            <h2 id="projects-title">Selected work<span>.</span></h2>
+          </div>
+          <a
+            class="sub-link"
+            href="https://github.com/Gana9989"
+            rel="noopener noreferrer"
+            target="_blank"
+            >GitHub profile <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div class="projects"></div>
+      </section>
+      <section id="about" aria-labelledby="about-title" class="wrap block">
+        <div class="portrait">
+          <img
+            loading="lazy"
+            src="./jogi-gana-sai-surya.jpg"
+            width="1000"
+            height="1000"
+            alt="Portrait of Jogi Gana Sai Surya"
+          />
+          <span class="triple" aria-hidden="true"></span>
+        </div>
+        <div class="bio">
+          <p class="eyebrow kicker">02 / About</p>
+          <h2 id="about-title">About me<span>.</span></h2>
+          <p>
+            I’m Jogi Gana Sai Surya, a Computer Science and Engineering student at Pallavi Engineering
+            College in Hyderabad.
+          </p>
+          <p>
+            I like working on problems I see around me. On campus, that meant giving students a way to
+            follow a maintenance request from the first report to the fix. Now I’m exploring how language
+            models can help job seekers see which skills their résumés actually demonstrate.
+          </p>
+          <div class="details">
+            <details open>
+              <summary>
+                Technical skills <svg><use href="#plus" /></svg>
+              </summary>
+              <dl>
+                <dt>Languages</dt>
+                <dd>Python, TypeScript, JavaScript, SQL, C++, Java, C</dd>
+                <dt>Web</dt>
+                <dd>React, Node.js, Flask, Express, MongoDB, REST APIs</dd>
+                <dt>Data &amp; AI</dt>
+                <dd>pandas, NumPy, machine learning, LLMs, n8n</dd>
+              </dl>
+            </details>
+            <details>
+              <summary>
+                Education <svg><use href="#plus" /></svg>
+              </summary>
+              <dl>
+                <dt>Since 2024</dt>
+                <dd>
+                  B.Tech, Computer Science and Engineering<br />Pallavi Engineering College · 9.3 CGPA
+                </dd>
+                <dt>2022–2024</dt>
+                <dd>Intermediate · SR Junior College · 944/1000</dd>
+              </dl>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="certificates" class="wrap block" aria-labelledby="certificates-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow kicker">03 / Credentials</p>
+            <h2 id="certificates-title">Certificates<span>.</span></h2>
+          </div>
+          <a
+            class="sub-link"
+            href="https://www.linkedin.com/in/jogi-gana-sai-surya-b6bb36315/details/certifications/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg aria-hidden="true"><use href="#linkedin" /></svg>View on LinkedIn
+          </a>
+        </div>
+        <div class="cert-filters" role="group" aria-label="Filter certificates by issuer"></div>
+        <div class="cert-grid" id="certificate-list"></div>
+        <button
+          type="button"
+          class="pill line cert-toggle"
+          aria-controls="certificate-list"
+          aria-expanded="false"
+          hidden
+        >
+          <span>View All Certificates</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M4 12h16" />
+            <path d="M12 4v16" />
+          </svg>
+        </button>
+      </section>
+      <footer id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <p class="eyebrow kicker">04 / Contact</p>
+          <h2 id="contact-title">Let’s talk<span>.</span></h2>
+          <p>
+            I’m open to internships and early-career roles in AI, data science, and software engineering.
+          </p>
+          <div class="email">
+            <a href="mailto:jogigana18@gmail.com"
+              >jogigana18@gmail.com <svg><use href="#arrow" /></svg
+            ></a>
+            <button aria-label="Copy email address" title="Copy email address">
+              <svg><use href="#copy" /></svg>
+            </button>
+            <span role="status"></span>
+          </div>
+          <div class="tail">
+            <small>© <span id="year">2026</span> Jogi Gana Sai Surya</small>
+            <div>
+              <a href="https://github.com/Gana9989" target="_blank" rel="noopener noreferrer"
+                >GitHub <svg><use href="#arrow" /></svg
+              ></a>
+              <a
+                href="https://www.linkedin.com/in/jogi-gana-sai-surya-b6bb36315/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn <svg><use href="#arrow" /></svg
+              ></a>
+              <a href="./Jogi-Gana-Sai-Surya-Resume.pdf" download
+                >Resume <svg><use href="#download" /></svg
+              ></a>
+            </div>
+            <a href="#home"
+              >Back to top <svg><use href="#down" /></svg
+            ></a>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <dialog id="viewer" aria-labelledby="viewer-title" data-lenis-prevent>
+      <div class="viewer-head">
+        <div aria-live="polite" aria-atomic="true">
+          <p class="cert-meta"></p>
+          <h3 id="viewer-title"></h3>
+        </div>
+        <button class="viewer-close" aria-label="Close certificate">
+          <svg><use href="#plus" /></svg>
+        </button>
+      </div>
+      <a
+        class="cert-original"
+        target="_blank"
+        rel="noopener"
+        aria-label="Open original image in a new tab"
+        ><img alt=""
+      /></a>
+      <div class="viewer-controls">
+        <a class="original-link" target="_blank" rel="noopener">Open full image</a>
+        <div>
+          <button class="prev" aria-label="Previous certificate">
+            <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></svg>
+          </button>
+          <span class="count"></span>
+          <button class="next-cert" aria-label="Next certificate">
+            <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="case" aria-labelledby="case-title" data-lenis-prevent>
+      <button class="close" aria-label="Close project">
+        <svg><use href="#plus" /></svg>
+      </button>
+      <div class="case-body"></div>
+    </dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+JG-01 is an original Three.js model. Its still preview was rendered with the same scene.
+
+Poly Haven (CC0)
+Studio Small 08, studio lighting
+https://polyhaven.com/a/studio_small_08
+Metal Plate, roughness map
+https://polyhaven.com/a/metal_plate
+
+GSAP and ScrollTrigger by GreenSock
+https://gsap.com/standard-license/
+
+The other license files in this folder cover Three.js, Lenis, Geist and IBM Plex Mono.
+The photograph and résumé belong to the portfolio owner.

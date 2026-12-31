@@ -1,0 +1,259 @@
+/* The intro stays out of normal page layout. */
+#boot {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  margin: 0;
+  width: 100vw;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fbf9f5;
+  --edge: clamp(22px, 4.4vw, 84px);
+  --orange: #ff6725;
+}
+#boot::backdrop {
+  background: transparent;
+}
+.booting #boot {
+  display: block;
+}
+.booting {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  background: #101010;
+}
+.booting body {
+  background: var(--paper);
+}
+html.booting .desk::before,
+html.booting .desk::after {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk::before,
+  .desk::after {
+    transition: opacity 0.64s ease-in-out;
+  }
+}
+.boot-stage,
+.boot-stars,
+.boot-pixels,
+.boot-grain,
+.boot-horizon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.boot-stage {
+  overflow: hidden;
+  isolation: isolate;
+  background: #101010;
+  user-select: none;
+}
+.boot-horizon {
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  background:
+    radial-gradient(ellipse 47% 15% at 50% 67%, #ff581a2c, transparent 99%),
+    radial-gradient(ellipse 52% 50% at 50% 61%, #a73a111e, transparent),
+    radial-gradient(ellipse 75% 65% at center, transparent 54%, #04040395);
+}
+.boot-grid {
+  position: absolute;
+  inset: 66% -54% auto;
+  height: 84%;
+  transform-origin: 50% 0;
+  transform: perspective(48vh) rotateX(63deg);
+  background-image:
+    linear-gradient(to right, #ff843648 1px, transparent 1px),
+    linear-gradient(#ff843648 1px, transparent 1px);
+  background-size: max(32px, 3.4vw) max(28px, 3.2vw);
+  background-position: center 0;
+  mask-image:
+    radial-gradient(ellipse 42% 44% at 50% 22%, #0009, transparent 85%),
+    linear-gradient(transparent, black 12%, transparent 61%);
+  mask-composite: intersect;
+}
+.boot-grain {
+  opacity: 0.1;
+  background-size: 130px 130px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+.boot-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0001 1px, transparent 1px) 0 0 / 100% 4px;
+}
+.boot-id,
+.boot-skip {
+  position: absolute;
+  top: max(env(safe-area-inset-top), clamp(16px, 4.5svh, 56px));
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+.boot-id {
+  left: var(--edge);
+  gap: 13px;
+  font: 500 0.875rem var(--mono);
+  letter-spacing: 0.08em;
+}
+.boot-id i {
+  width: 27px;
+  height: 16px;
+  background: repeating-linear-gradient(90deg, var(--orange) 0 7px, transparent 7px 10px);
+  transform: skew(-21deg);
+}
+.boot-skip {
+  right: var(--edge);
+  gap: 12px;
+  color: #e2ddd6;
+  font-size: 0.9375rem;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+.boot-skip kbd {
+  font: 500 0.75rem var(--mono);
+  padding: 3px 7px;
+  border-radius: 5px;
+  border: 1px solid #ffffff42;
+}
+.boot-skip:hover,
+.boot-skip:focus-visible {
+  color: #ff9768;
+}
+.boot-skip:focus-visible {
+  outline: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.38em;
+}
+.boot-copy {
+  position: absolute;
+  inset: 50% 0 auto;
+  transform: translateY(-50%);
+  text-align: center;
+  visibility: hidden;
+}
+.boot-name {
+  display: flex;
+  justify-content: center;
+  gap: 0.235em;
+  font-size: min(8.05vw, 18svh, 182px);
+  font-weight: 790;
+  line-height: 0.99;
+  letter-spacing: -0.052em;
+  word-spacing: 0.055em;
+  white-space: nowrap;
+}
+.boot-name > span {
+  position: relative;
+}
+.boot-name i {
+  display: inline-block;
+  font-style: normal;
+  white-space: pre;
+}
+.boot-name .stop {
+  color: var(--orange);
+  letter-spacing: 0;
+}
+.boot-name.glitch > span::after {
+  content: attr(data-line);
+  position: absolute;
+  inset: 0;
+  text-align: left;
+  clip-path: polygon(0 23%, 100% 23%, 100% 30%, 0 30%, 0 68%, 100% 68%, 100% 71%, 0 71%);
+  transform: translateX(0.038em);
+  text-shadow:
+    -0.05em 0 var(--orange),
+    0.025em 0 #80d2dc;
+}
+.boot-sub {
+  margin-top: clamp(20px, 3.6svh, 52px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25em;
+  color: #e6dfd5;
+  font: 500 clamp(0.875rem, 1.06vw, 1.2rem)/1.5 var(--mono);
+  letter-spacing: 0.15em;
+}
+.boot-sub b {
+  color: var(--orange);
+}
+.boot-cursor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(6px, 0.57vw, 11px);
+  height: clamp(32px, 5.5vw, 90px);
+  transform: translate(-50%, -50%);
+  background: var(--orange);
+  box-shadow: 0 0 26px #ff571f66;
+}
+.boot-heart {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(33vmin, 275px);
+  height: auto;
+  translate: -50% -50%;
+  fill: #ff7422;
+  stroke: none;
+  opacity: 0;
+  filter: drop-shadow(0 0 9px #ff5000cd) drop-shadow(0 0 38px #ff430092);
+}
+.boot-progress {
+  position: absolute;
+  bottom: max(env(safe-area-inset-bottom), 6.5svh);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 178px;
+  height: 10px;
+  background: #ffffff26;
+  mask: repeating-linear-gradient(90deg, black 0 3px, transparent 3px 7px);
+}
+.boot-progress i {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .boot-name {
+    font-size: min(15.8vw, 14svh);
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .boot-sub {
+    gap: 0.7em;
+    letter-spacing: 0.055em;
+    font-size: clamp(0.75rem, 2.45vw, 0.9375rem);
+  }
+  .boot-skip kbd {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .boot-sub {
+    flex-wrap: wrap;
+    gap: 0.3em 0.7em;
+  }
+  .boot-sub b:last-of-type {
+    display: none;
+  }
+  .boot-sub span:last-child {
+    flex-basis: 100%;
+  }
+}
