@@ -37,6 +37,10 @@ npm run preview
 
 On Windows, double-click **Start Portfolio.cmd** to install missing dependencies and open a local preview. The production build goes into `dist/` and can be served by any static host. Vercel uses the settings in `vercel.json`.
 
+## Automatic deployments
+
+Vercel builds each push to `main`, including merged pull requests. A successful production build updates [jogi-gana-sai-surya.vercel.app](https://jogi-gana-sai-surya.vercel.app/). Push a feature branch to preview changes before merging.
+
 ## How it works
 
 - **Three.js** renders the computer, keyboard and mouse. The model and camera are in `src/model.js` and `src/scene.js`. A still image replaces the 3D scene when WebGL 2 is unavailable.
