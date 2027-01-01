@@ -4,18 +4,24 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { buildProjects } from './projects'
 import { setUpTheme, buildCertificates } from './gallery'
 import { playIntro } from './intro'
+import { setupLayers } from './layers'
 import './gallery.css'
 
 gsap.registerPlugin(ScrollTrigger)
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)')
+const reduce = motionPreference.matches
 const $ = (selector) => document.querySelector(selector)
 const $$ = (selector) => [...document.querySelectorAll(selector)]
 const header = $('header')
 const menu = $('.menu')
 const navLinks = $$('nav a')
 const sections = navLinks.map((a) => $(a.hash))
-const lenis = reduce ? null : new Lenis({ lerp: 0.105, smoothWheel: true })
+const lenis = reduce ? null : new Lenis({ lerp: 0.09, smoothWheel: true })
 if (lenis) {
+  motionPreference.addEventListener('change', ({ matches }) => {
+    lenis.options.smoothWheel = !matches
+    if (matches) lenis.scrollTo(window.scrollY, { immediate: true })
+  })
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add((time) => lenis.raf(time * 1000))
   gsap.ticker.lagSmoothing(0)
@@ -44,7 +50,7 @@ function go(hash, push = false) {
   setMenu(false)
   const target = Math.max(
     0,
-    dest.getBoundingClientRect().top + window.scrollY - (hash === '#home' ? 0 : 67),
+    dest.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(dest).scrollMarginTop),
   )
   const finish = () => {
     if (push && location.hash !== hash) history.pushState(null, '', hash)
@@ -54,8 +60,14 @@ function go(hash, push = false) {
       dest.addEventListener('blur', () => dest.removeAttribute('tabindex'), { once: true })
     }
   }
-  if (lenis) lenis.scrollTo(target, { duration: 1.05, onComplete: finish })
-  else {
+  if (lenis && !motionPreference.matches) {
+    const screens = Math.abs(target - window.scrollY) / innerHeight
+    lenis.scrollTo(target, {
+      duration: Math.min(1.55, 0.68 + 0.32 * screens),
+      easing: (t) => 0.5 - Math.cos(Math.PI * t) / 2,
+      onComplete: finish,
+    })
+  } else {
     window.scrollTo(0, target)
     finish()
   }
@@ -138,38 +150,31 @@ if (!reduce && !opening) {
     clearProps: 'opacity,transform',
   })
 }
-if (!reduce) {
-  gsap.to('.intro', {
-    yPercent: -6,
-    scrollTrigger: { trigger: '.hero-body', start: 'top top', end: 'bottom top', scrub: true },
-  })
-  for (const el of $$('.section-head,.project,.portrait,.bio,footer .wrap')) {
-    gsap.from(el, {
-      y: 32,
-      opacity: 0,
-      duration: 0.78,
-      ease: 'power3.out',
-      clearProps: 'opacity,transform',
-      scrollTrigger: { trigger: el, start: 'top 95%', once: true },
-    })
-  }
-}
+setupLayers(sections)
+// When tabbing backwards, an item can be inside the viewport but behind
+// the next section's edge. Restore its natural position before drawing focus.
+document.addEventListener('focusin', ({ target }) => {
+  const section = target.closest('.layer')
+  if (!section || target === section || !target.matches(':focus-visible')) return
+  const bounds = target.getBoundingClientRect()
+  const edge = section.getBoundingClientRect().bottom
+  const bar = header.offsetHeight
+  if (bounds.bottom <= edge && bounds.top >= bar) return
+  if (bounds.height > innerHeight - bar) return
+  const hiddenBelow = bounds.bottom > edge
+  const y = hiddenBelow
+    ? section.offsetTop + section.offsetHeight - innerHeight
+    : window.scrollY + bounds.top - bar - 18
+  if (lenis) lenis.scrollTo(Math.max(0, y), { immediate: true })
+  else window.scrollTo(0, Math.max(0, y))
+})
 document.fonts.ready.then(() => {
   ScrollTrigger.refresh()
   if (location.hash && !window.scrollY) go(location.hash)
 })
 import('./scene')
   .then(({ mountDesk }) => mountDesk($('.desk'), reduce, !!opening))
-  .then((desk) => {
-    opening?.connect(desk)
-    if (!reduce)
-      ScrollTrigger.create({
-        trigger: '.model',
-        start: 'top 8%',
-        end: 'bottom top',
-        onUpdate: (self) => desk.scroll(self.progress),
-      })
-  })
+  .then((desk) => opening?.connect(desk))
   .catch((error) => {
     console.warn('Using the static JG-01 render.', error)
   })

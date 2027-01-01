@@ -10,6 +10,8 @@ My name turns into a pixel heart that appears on the computer screen. After the 
 
 Drag the computer or use the arrow keys to rotate it. Click it or press Enter to change the display. Press Home to restore its original angle.
 
+As you scroll, the next section slides over the previous one. The names and links stay in the normal page flow. The motion in `src/layers.js` follows scroll progress in either direction and turns off with reduced motion. Lenis and ScrollTrigger use the same GSAP ticker. The browser moves the rendered computer during scrolling so the GPU can pause between interactions.
+
 ## Selected work
 
 | Project | What you can try |

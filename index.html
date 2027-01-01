@@ -168,171 +168,179 @@
       </div>
     </header>
     <main>
-      <section id="home" class="hero">
-        <div class="wrap hero-body">
-          <div class="intro">
-            <p class="eyebrow availability">Available for work</p>
-            <h1>
-              <span>Jogi Gana</span> <span>Sai Surya<span class="period">.</span></span>
-            </h1>
-            <p class="summary">
-              I’m a Computer Science student building <strong>AI tools</strong> and
-              <strong>full-stack apps</strong> with Python and TypeScript.
-            </p>
-            <div class="actions">
-              <a href="#projects" class="pill bright"
-                >View projects <svg><use href="#down" /></svg
+      <section id="home" class="layer">
+        <div class="hero">
+          <div class="wrap hero-body">
+            <div class="intro">
+              <p class="eyebrow availability">Available for work</p>
+              <h1>
+                <span>Jogi Gana</span> <span>Sai Surya<span class="period">.</span></span>
+              </h1>
+              <p class="summary">
+                I’m a Computer Science student building <strong>AI tools</strong> and
+                <strong>full-stack apps</strong> with Python and TypeScript.
+              </p>
+              <div class="actions">
+                <a href="#projects" class="pill bright"
+                  >View projects <svg><use href="#down" /></svg
+                ></a>
+                <a class="pill line" href="./Jogi-Gana-Sai-Surya-Resume.pdf" download
+                  >Resume <svg><use href="#download" /></svg
+                ></a>
+              </div>
+            </div>
+            <figure class="desk">
+              <div class="model">
+                <img
+                  src="./jg-01.webp"
+                  width="1400"
+                  height="1400"
+                  fetchpriority="high"
+                  alt="JG-01, a cream-colored retro computer with a smiling orange pixel face"
+                />
+                <canvas
+                  tabindex="-1"
+                  aria-label="Rotate the retro computer with the arrow keys. Press Enter to change its face, or Home to reset the view."
+                  role="img"
+                ></canvas>
+              </div>
+              <button class="spin" aria-label="Spin the computer and change its expression" disabled>
+                <svg><use href="#spin" /></svg><span>Drag to rotate</span>
+              </button>
+            </figure>
+          </div>
+          <div class="wrap base">
+            <div class="socials">
+              <a
+                href="https://github.com/Gana9989"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                ><svg><use href="#github" /></svg
               ></a>
-              <a class="pill line" href="./Jogi-Gana-Sai-Surya-Resume.pdf" download
-                >Resume <svg><use href="#download" /></svg
+              <a
+                href="https://www.linkedin.com/in/jogi-gana-sai-surya-b6bb36315/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                ><svg><use href="#linkedin" /></svg
               ></a>
+              <a href="mailto:jogigana18@gmail.com" aria-label="Email Jogi"
+                ><svg><use href="#mail" /></svg
+              ></a>
+            </div>
+            <a href="#projects" class="explore eyebrow"><span class="mouse"></span>Scroll to explore</a>
+            <div class="location">
+              <svg><use href="#globe" /></svg> Hyderabad, IN <span></span><time id="clock"></time>
             </div>
           </div>
-          <figure class="desk">
-            <div class="model">
-              <img
-                src="./jg-01.webp"
-                width="1400"
-                height="1400"
-                fetchpriority="high"
-                alt="JG-01, a cream-colored retro computer with a smiling orange pixel face"
-              />
-              <canvas
-                tabindex="-1"
-                aria-label="Rotate the retro computer with the arrow keys. Press Enter to change its face, or Home to reset the view."
-                role="img"
-              ></canvas>
-            </div>
-            <button class="spin" aria-label="Spin the computer and change its expression" disabled>
-              <svg><use href="#spin" /></svg><span>Drag to rotate</span>
-            </button>
-          </figure>
         </div>
-        <div class="wrap base">
-          <div class="socials">
+      </section>
+      <section id="projects" aria-labelledby="projects-title" class="layer">
+        <div class="wrap block">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow kicker">01 / Projects</p>
+              <h2 id="projects-title">Selected work<span>.</span></h2>
+            </div>
             <a
+              class="sub-link"
               href="https://github.com/Gana9989"
-              target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
-              ><svg><use href="#github" /></svg
+              target="_blank"
+              >GitHub profile <svg><use href="#arrow" /></svg
             ></a>
+          </div>
+          <div class="projects"></div>
+        </div>
+      </section>
+      <section id="about" aria-labelledby="about-title" class="layer">
+        <div class="wrap block about-grid">
+          <div class="portrait">
+            <img
+              loading="lazy"
+              src="./jogi-gana-sai-surya.jpg"
+              width="1000"
+              height="1000"
+              alt="Portrait of Jogi Gana Sai Surya"
+            />
+            <span class="triple" aria-hidden="true"></span>
+          </div>
+          <div class="bio">
+            <p class="eyebrow kicker">02 / About</p>
+            <h2 id="about-title">About me<span>.</span></h2>
+            <p>
+              I’m Jogi Gana Sai Surya, a Computer Science and Engineering student at Pallavi Engineering
+              College in Hyderabad.
+            </p>
+            <p>
+              I like working on problems I see around me. On campus, that meant giving students a way to
+              follow a maintenance request from the first report to the fix. Now I’m exploring how language
+              models can help job seekers see which skills their résumés actually demonstrate.
+            </p>
+            <div class="details">
+              <details open>
+                <summary>
+                  Technical skills <svg><use href="#plus" /></svg>
+                </summary>
+                <dl>
+                  <dt>Languages</dt>
+                  <dd>Python, TypeScript, JavaScript, SQL, C++, Java, C</dd>
+                  <dt>Web</dt>
+                  <dd>React, Node.js, Flask, Express, MongoDB, REST APIs</dd>
+                  <dt>Data &amp; AI</dt>
+                  <dd>pandas, NumPy, machine learning, LLMs, n8n</dd>
+                </dl>
+              </details>
+              <details>
+                <summary>
+                  Education <svg><use href="#plus" /></svg>
+                </summary>
+                <dl>
+                  <dt>Since 2024</dt>
+                  <dd>
+                    B.Tech, Computer Science and Engineering<br />Pallavi Engineering College · 9.3 CGPA
+                  </dd>
+                  <dt>2022–2024</dt>
+                  <dd>Intermediate · SR Junior College · 944/1000</dd>
+                </dl>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="certificates" aria-labelledby="certificates-title" class="layer">
+        <div class="wrap block">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow kicker">03 / Credentials</p>
+              <h2 id="certificates-title">Certificates<span>.</span></h2>
+            </div>
             <a
-              href="https://www.linkedin.com/in/jogi-gana-sai-surya-b6bb36315/"
+              class="sub-link"
+              href="https://www.linkedin.com/in/jogi-gana-sai-surya-b6bb36315/details/certifications/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              ><svg><use href="#linkedin" /></svg
-            ></a>
-            <a href="mailto:jogigana18@gmail.com" aria-label="Email Jogi"
-              ><svg><use href="#mail" /></svg
-            ></a>
+            >
+              <svg aria-hidden="true"><use href="#linkedin" /></svg>View on LinkedIn
+            </a>
           </div>
-          <a href="#projects" class="explore eyebrow"><span class="mouse"></span>Scroll to explore</a>
-          <div class="location">
-            <svg><use href="#globe" /></svg> Hyderabad, IN <span></span><time id="clock"></time>
-          </div>
-        </div>
-      </section>
-      <section id="projects" aria-labelledby="projects-title" class="wrap block">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow kicker">01 / Projects</p>
-            <h2 id="projects-title">Selected work<span>.</span></h2>
-          </div>
-          <a
-            class="sub-link"
-            href="https://github.com/Gana9989"
-            rel="noopener noreferrer"
-            target="_blank"
-            >GitHub profile <svg><use href="#arrow" /></svg
-          ></a>
-        </div>
-        <div class="projects"></div>
-      </section>
-      <section id="about" aria-labelledby="about-title" class="wrap block">
-        <div class="portrait">
-          <img
-            loading="lazy"
-            src="./jogi-gana-sai-surya.jpg"
-            width="1000"
-            height="1000"
-            alt="Portrait of Jogi Gana Sai Surya"
-          />
-          <span class="triple" aria-hidden="true"></span>
-        </div>
-        <div class="bio">
-          <p class="eyebrow kicker">02 / About</p>
-          <h2 id="about-title">About me<span>.</span></h2>
-          <p>
-            I’m Jogi Gana Sai Surya, a Computer Science and Engineering student at Pallavi Engineering
-            College in Hyderabad.
-          </p>
-          <p>
-            I like working on problems I see around me. On campus, that meant giving students a way to
-            follow a maintenance request from the first report to the fix. Now I’m exploring how language
-            models can help job seekers see which skills their résumés actually demonstrate.
-          </p>
-          <div class="details">
-            <details open>
-              <summary>
-                Technical skills <svg><use href="#plus" /></svg>
-              </summary>
-              <dl>
-                <dt>Languages</dt>
-                <dd>Python, TypeScript, JavaScript, SQL, C++, Java, C</dd>
-                <dt>Web</dt>
-                <dd>React, Node.js, Flask, Express, MongoDB, REST APIs</dd>
-                <dt>Data &amp; AI</dt>
-                <dd>pandas, NumPy, machine learning, LLMs, n8n</dd>
-              </dl>
-            </details>
-            <details>
-              <summary>
-                Education <svg><use href="#plus" /></svg>
-              </summary>
-              <dl>
-                <dt>Since 2024</dt>
-                <dd>
-                  B.Tech, Computer Science and Engineering<br />Pallavi Engineering College · 9.3 CGPA
-                </dd>
-                <dt>2022–2024</dt>
-                <dd>Intermediate · SR Junior College · 944/1000</dd>
-              </dl>
-            </details>
-          </div>
-        </div>
-      </section>
-      <section id="certificates" class="wrap block" aria-labelledby="certificates-title">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow kicker">03 / Credentials</p>
-            <h2 id="certificates-title">Certificates<span>.</span></h2>
-          </div>
-          <a
-            class="sub-link"
-            href="https://www.linkedin.com/in/jogi-gana-sai-surya-b6bb36315/details/certifications/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <div class="cert-filters" role="group" aria-label="Filter certificates by issuer"></div>
+          <div class="cert-grid" id="certificate-list"></div>
+          <button
+            type="button"
+            class="pill line cert-toggle"
+            aria-controls="certificate-list"
+            aria-expanded="false"
+            hidden
           >
-            <svg aria-hidden="true"><use href="#linkedin" /></svg>View on LinkedIn
-          </a>
+            <span>View All Certificates</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M4 12h16" />
+              <path d="M12 4v16" />
+            </svg>
+          </button>
         </div>
-        <div class="cert-filters" role="group" aria-label="Filter certificates by issuer"></div>
-        <div class="cert-grid" id="certificate-list"></div>
-        <button
-          type="button"
-          class="pill line cert-toggle"
-          aria-controls="certificate-list"
-          aria-expanded="false"
-          hidden
-        >
-          <span>View All Certificates</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M4 12h16" />
-            <path d="M12 4v16" />
-          </svg>
-        </button>
       </section>
       <footer id="contact" aria-labelledby="contact-title">
         <div class="wrap">

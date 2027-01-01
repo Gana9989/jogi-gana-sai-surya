@@ -150,7 +150,8 @@ export function buildProjects(lenis, reduce) {
       art.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 16 + 'deg')
     })
     tile.addEventListener('pointerleave', () => {
-      art.removeAttribute('style')
+      art.style.removeProperty('--rx')
+      art.style.removeProperty('--ry')
     })
   }
   function show(index) {

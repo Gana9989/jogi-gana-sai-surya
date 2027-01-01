@@ -2,6 +2,7 @@ import * as T from 'three'
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js'
 import { makeComputer } from './model'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 export async function mountDesk(stage, reduce, startWithHeart) {
   const canvas = stage.querySelector('canvas')
@@ -38,7 +39,7 @@ export async function mountDesk(stage, reduce, startWithHeart) {
   root.position.set(-0.06, 0, -0.7)
   pivot.add(root)
   const angle = -0.52
-  const pose = { yaw: angle, pitch: 0.345, x: 0, y: 0, turn: 0, scroll: 0 }
+  const pose = { yaw: angle, pitch: 0.345, x: 0, y: 0, turn: 0 }
   const hover = { x: 0, y: 0 }
   const pointer = new T.Vector2()
   const ray = new T.Raycaster()
@@ -51,8 +52,8 @@ export async function mountDesk(stage, reduce, startWithHeart) {
   const keys = keycaps[0].caps
   function draw(time) {
     if (!visible || document.hidden) return
-    pivot.rotation.y = flight * (pose.yaw + pose.turn + pose.x * 0.064 - pose.scroll * 0.72)
-    const tilt = flight * (pose.pitch + pose.y * 0.03 + pose.scroll * 0.085)
+    pivot.rotation.y = flight * (pose.yaw + pose.turn + pose.x * 0.064)
+    const tilt = flight * (pose.pitch + pose.y * 0.03)
     // Start on the center of the curved glass, then pull back to the desk.
     const dist = T.MathUtils.lerp(14.3, 15.75, flight)
     const x = T.MathUtils.lerp(root.position.x, -0.08, flight)
@@ -60,7 +61,7 @@ export async function mountDesk(stage, reduce, startWithHeart) {
     const z = T.MathUtils.lerp(root.position.z + 1.045, 0, flight)
     camera.position.set(x, y + dist * Math.sin(tilt), z + dist * Math.cos(tilt))
     camera.lookAt(x, y, z)
-    const blink = !reduce && time % 4.86 > 4.7
+    const blink = !reduce && face !== 1 && time % 4.86 > 4.7
     prevBlink = blink
     screen.draw(face, blink, hover.x, hover.y)
     renderer.render(scene, camera)
@@ -88,8 +89,10 @@ export async function mountDesk(stage, reduce, startWithHeart) {
     dirty = true
   }
   gsap.ticker.add((time) => {
-    if (!visible) return
-    const blinking = !reduce && time % 4.86 > 4.7
+    // The scroll layer moves the last rendered frame. Do not compete with
+    // scrolling for GPU time unless the visitor is dragging the computer.
+    if (!visible || (!down && ScrollTrigger.isScrolling())) return
+    const blinking = !reduce && face !== 1 && time % 4.86 > 4.7
     if ((dirty || prevBlink !== blinking) && time - last > 0.011) {
       draw(time)
       last = time
@@ -159,6 +162,7 @@ export async function mountDesk(stage, reduce, startWithHeart) {
     'pointermove',
     (e) => {
       if (!visible || down || e.pointerType === 'touch' || reduce || stage.closest('.booting')) return
+      if (ScrollTrigger.isScrolling()) return
       const rect = canvas.getBoundingClientRect()
       hover.x = T.MathUtils.clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1, 1)
       hover.y = T.MathUtils.clamp(((e.clientY - rect.top) / rect.height) * 2 - 1, -1, 1)
@@ -238,10 +242,6 @@ export async function mountDesk(stage, reduce, startWithHeart) {
     button.disabled = false
   })
   return {
-    scroll(progress) {
-      pose.scroll = progress
-      schedule()
-    },
     reveal(progress) {
       flight = progress
       draw(gsap.ticker.time)
