@@ -12,40 +12,47 @@ function slideEase(t) {
   return t < 0.5 ? progress : 1 - progress
 }
 
-// Only forward gestures start a transition. Let anchor navigation, focus,
+// Only scroll gestures start a transition. Anchor navigation, focus,
 // history restoration and the scrollbar go straight to their destinations.
 export function sectionHold(lenis, sections, motion) {
-  const destinations = sections.slice(1)
-  const boundary = (next) => Math.max(0, next.offsetTop - innerHeight)
-  let pending = null
+  const descending = sections.slice(1)
+  const ascending = [...descending].reverse()
+  let pendingDirection = 0
   let timer
 
+  // Each layer travels between the viewport bottom and the fixed header.
+  // Clamp the short Contact footer to its actual resting position.
+  function boundary(layer, direction) {
+    if (direction > 0) return Math.max(0, layer.offsetTop - innerHeight)
+    const margin = parseFloat(getComputedStyle(layer).scrollMarginTop)
+    return Math.min(lenis.limit, layer.offsetTop - margin)
+  }
+
   function cancel() {
-    if (!pending) return
+    if (!pendingDirection) return
     clearTimeout(timer)
-    pending = null
+    pendingDirection = 0
     lenis.reset()
   }
 
-  function advance(next) {
-    const edge = boundary(next)
-    const remaining = edge - window.scrollY
-    pending = next
+  function slide(layer, direction, edge) {
+    const remaining = Math.abs(edge - window.scrollY)
+    pendingDirection = direction
     lenis.reset()
 
     function hold() {
-      // Start the clock only after the end of the current section is visible.
+      // Let long sections scroll normally until their leading edge settles.
       timer = setTimeout(() => {
-        if (pending !== next) return
+        if (pendingDirection !== direction) return
         if (lenis.isStopped || motion.matches || document.hidden ||
-            Math.abs(window.scrollY - edge) > 1 || Math.abs(boundary(next) - edge) > 1) {
+            Math.abs(window.scrollY - edge) > 1 || Math.abs(boundary(layer, direction) - edge) > 1) {
           cancel()
           return
         }
-        lenis.scrollTo(next, {
+        lenis.scrollTo(boundary(layer, -direction), {
           duration: SLIDE_SECONDS,
           easing: slideEase,
-          onComplete: () => { pending = null },
+          onComplete: () => { pendingDirection = 0 },
         })
       }, HOLD_MS)
     }
@@ -73,30 +80,33 @@ export function sectionHold(lenis, sections, motion) {
       cancel()
       return false
     }
-    if (deltaY < 0) {
-      cancel()
-      return
-    }
-    if (pending) {
+    const direction = Math.sign(deltaY)
+    if (direction * pendingDirection < 0) cancel()
+    if (pendingDirection) {
       // Repeated wheel ticks cannot restart the timer or queue another page.
-      if (event.cancelable && deltaY > 0) event.preventDefault()
+      if (event.cancelable && deltaY !== 0) event.preventDefault()
       return false
     }
-    if (deltaY === 0 || Math.abs(deltaX) > deltaY) return
+    if (deltaY === 0 || Math.abs(deltaX) > Math.abs(deltaY)) return
 
-    const next = destinations.find((el) => boundary(el) >= window.scrollY - 1)
-    if (!next) return
-    const edge = boundary(next)
+    const layers = direction > 0 ? descending : ascending
+    const position = window.scrollY
+    const layer = layers.find((el) => direction * (boundary(el, direction) - position) >= -1)
+    if (!layer) return
+    const edge = boundary(layer, direction)
+    const crossesEdge = (target) => direction * (target - edge) >= 0
     if (event.type === 'touchend') {
       // Lenis calculates the inertial target after the final touch event.
       queueMicrotask(() => {
-        if (!pending && lenis.targetScroll > edge && !lenis.isStopped) advance(next)
+        if (!pendingDirection && crossesEdge(lenis.targetScroll) && !lenis.isStopped) {
+          slide(layer, direction, edge)
+        }
       })
       return
     }
-    if (lenis.targetScroll + deltaY < edge) return
+    if (!crossesEdge(lenis.targetScroll + deltaY)) return
     if (event.cancelable) event.preventDefault()
-    advance(next)
+    slide(layer, direction, edge)
     return false
   }
 
