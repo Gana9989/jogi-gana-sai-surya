@@ -1,5 +1,16 @@
 const HOLD_MS = 1000
-const slideEase = (t) => 0.5 - Math.cos(Math.PI * t) / 2
+const SLIDE_SECONDS = 1.45
+
+// Ease up to a steady speed, then mirror the ramp for a soft landing.
+// Integrating smoothstep keeps both velocity and acceleration continuous.
+function slideEase(t) {
+  const ramp = 0.4
+  const time = Math.min(t, 1 - t)
+  const u = time / ramp
+  const distance = time < ramp ? ramp * u ** 3 * (1 - u / 2) : time - ramp / 2
+  const progress = distance / (1 - ramp)
+  return t < 0.5 ? progress : 1 - progress
+}
 
 // Only forward gestures start a transition. Let anchor navigation, focus,
 // history restoration and the scrollbar go straight to their destinations.
@@ -32,7 +43,7 @@ export function sectionHold(lenis, sections, motion) {
           return
         }
         lenis.scrollTo(next, {
-          duration: 1.17,
+          duration: SLIDE_SECONDS,
           easing: slideEase,
           onComplete: () => { pending = null },
         })
