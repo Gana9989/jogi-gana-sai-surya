@@ -5,7 +5,7 @@ import { buildProjects } from './projects'
 import { setUpTheme, buildCertificates } from './gallery'
 import { playIntro } from './intro'
 import { setupLayers } from './layers'
-import { sectionHold } from './section-hold'
+import { createSectionSlides } from './section-slide'
 import './gallery.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -23,9 +23,9 @@ const lenis = reduce ? null : new Lenis({
   smoothWheel: true,
   smoothKeyboard: true,
   syncTouch: true,
-  virtualScroll: (data) => hold.input(data),
+  virtualScroll: (data) => slides.input(data),
 })
-const hold = lenis && sectionHold(lenis, sections, motionPreference)
+const slides = lenis && createSectionSlides(lenis, sections, motionPreference)
 if (lenis) {
   motionPreference.addEventListener('change', ({ matches }) => {
     lenis.options.smoothWheel = !matches
@@ -57,7 +57,7 @@ let selectedSection = null
 function go(hash, link) {
   const dest = sections.find((el) => '#' + el.id === hash)
   if (!dest) return
-  hold?.cancel()
+  slides?.cancel()
   setMenu(false)
   const finish = () => {
     if (!link) return
@@ -66,11 +66,11 @@ function go(hash, link) {
     dest.focus({ preventScroll: true })
     dest.addEventListener('blur', () => dest.removeAttribute('tabindex'), { once: true })
   }
-  if (hold && !motionPreference.matches && link && header.contains(link)) {
+  if (slides && !motionPreference.matches && link && header.contains(link)) {
     // Keep the chosen link highlighted while passing intermediate sections.
     selectedSection = dest
     status()
-    hold.navigate(dest, (arrived) => {
+    slides.navigate(dest, (arrived) => {
       selectedSection = null
       status()
       if (arrived) finish()

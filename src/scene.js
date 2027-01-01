@@ -90,7 +90,7 @@ export async function mountDesk(stage, reduce, startWithHeart, isNavigating) {
   }).observe(stage)
   const scrolling = () => isNavigating() || ScrollTrigger.isScrolling()
   gsap.ticker.add((time) => {
-    // Keep the last frame throughout the navbar pause and slide.
+    // Keep the last frame throughout the navbar slide.
     if (!visible || (!down && scrolling())) return
     const blinking = !reduce && face !== 1 && time % 4.86 > 4.7
     if ((dirty || prevBlink !== blinking) && time - last > 0.011) {

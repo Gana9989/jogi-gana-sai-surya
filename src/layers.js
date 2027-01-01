@@ -44,7 +44,7 @@ export function setupLayers(sections) {
         }
       })
 
-      // Entrances track the moving edge, independently of the hold timer.
+      // Entrances track the moving edge in both directions.
       function enter(selector, offset) {
         const targets = gsap.utils.toArray(selector)
         if (!targets.length) return
