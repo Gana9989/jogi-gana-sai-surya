@@ -272,6 +272,10 @@ nav [aria-current]:before {
   scroll-margin-top: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .layer {
+    /* Give the current section a little extra travel before the next edge enters. */
+    padding-bottom: min(7svh, 80px);
+  }
   .layer,
   footer {
     overflow: clip;

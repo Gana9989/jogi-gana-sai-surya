@@ -16,7 +16,7 @@ const header = $('header')
 const menu = $('.menu')
 const navLinks = $$('nav a')
 const sections = navLinks.map((a) => $(a.hash))
-const lenis = reduce ? null : new Lenis({ lerp: 0.09, smoothWheel: true })
+const lenis = reduce ? null : new Lenis({ lerp: 0.075, wheelMultiplier: 0.88, smoothWheel: true })
 if (lenis) {
   motionPreference.addEventListener('change', ({ matches }) => {
     lenis.options.smoothWheel = !matches
@@ -63,7 +63,7 @@ function go(hash, push = false) {
   if (lenis && !motionPreference.matches) {
     const screens = Math.abs(target - window.scrollY) / innerHeight
     lenis.scrollTo(target, {
-      duration: Math.min(1.55, 0.68 + 0.32 * screens),
+      duration: Math.min(1.8, 0.8 + 0.37 * screens),
       easing: (t) => 0.5 - Math.cos(Math.PI * t) / 2,
       onComplete: finish,
     })

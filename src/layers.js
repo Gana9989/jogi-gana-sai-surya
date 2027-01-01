@@ -15,21 +15,27 @@ export function setupLayers(sections) {
       sections.slice(0, -1).forEach((section, index) => {
         const next = sections[index + 1]
         const content = section.firstElementChild
-        const distance = () => Math.min(section.offsetHeight - (index === 0 ? bar : 0), available())
-        // Keep the bottom controls in long sections reachable at mid-scroll.
+        const distance = () => Math.min(content.offsetHeight - (index === 0 ? bar : 0), available())
+        const linger = () => section.offsetHeight - content.offsetHeight
+        // The accordion and gallery buttons should stay easy to target while
+        // their section settles. Keep their movement small and linear.
         const hasControls = section.id === 'about' || section.id === 'certificates'
-        const depth = hasControls ? 0.14 : phone ? 0.23 : 0.36
+        const depth = hasControls ? 0.12 : phone ? 0.23 : 0.36
         const exit = gsap.timeline({
           defaults: { ease: 'none' },
           scrollTrigger: {
             trigger: next,
-            start: () => 'top ' + (bar + distance()) + 'px',
+            start: () => 'top ' + (bar + distance() + linger()) + 'px',
             end: 'top ' + bar + 'px',
             invalidateOnRefresh: true,
             scrub: true,
           },
         })
-        exit.to(content, { y: () => distance() * depth, duration: 1 }, 0)
+        exit.to(content, {
+          y: () => distance() * depth + (hasControls ? 0 : linger()),
+          duration: 1,
+          ease: hasControls ? 'none' : 'sine.out',
+        }, 0)
         exit.to(section, { '--shade': 0.14, duration: 1, ease: 'sine.inOut' }, 0)
 
         if (index === 0) {
