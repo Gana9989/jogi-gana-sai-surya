@@ -196,7 +196,7 @@ document.fonts.ready.then(() => {
   if (location.hash && !window.scrollY) go(location.hash)
 })
 import('./scene')
-  .then(({ mountDesk }) => mountDesk($('.desk'), reduce, !!opening))
+  .then(({ mountDesk }) => mountDesk($('.desk'), reduce, !!opening, () => selectedSection !== null))
   .then((desk) => opening?.connect(desk))
   .catch((error) => {
     console.warn('Using the static JG-01 render.', error)

@@ -4,7 +4,7 @@ import { makeComputer } from './model'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-export async function mountDesk(stage, reduce, startWithHeart) {
+export async function mountDesk(stage, reduce, startWithHeart, isNavigating) {
   const canvas = stage.querySelector('canvas')
   const button = stage.querySelector('.spin')
   const context = canvas.getContext('webgl2', {
@@ -79,19 +79,19 @@ export async function mountDesk(stage, reduce, startWithHeart) {
   }
   resize()
   new ResizeObserver(resize).observe(canvas)
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
-    if (visible) draw(gsap.ticker.time)
-  }).observe(stage)
   let last = 0,
     dirty = true
   const schedule = () => {
     dirty = true
   }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    if (visible) schedule()
+  }).observe(stage)
+  const scrolling = () => isNavigating() || ScrollTrigger.isScrolling()
   gsap.ticker.add((time) => {
-    // The scroll layer moves the last rendered frame. Do not compete with
-    // scrolling for GPU time unless the visitor is dragging the computer.
-    if (!visible || (!down && ScrollTrigger.isScrolling())) return
+    // Keep the last frame throughout the navbar pause and slide.
+    if (!visible || (!down && scrolling())) return
     const blinking = !reduce && face !== 1 && time % 4.86 > 4.7
     if ((dirty || prevBlink !== blinking) && time - last > 0.011) {
       draw(time)
@@ -162,7 +162,7 @@ export async function mountDesk(stage, reduce, startWithHeart) {
     'pointermove',
     (e) => {
       if (!visible || down || e.pointerType === 'touch' || reduce || stage.closest('.booting')) return
-      if (ScrollTrigger.isScrolling()) return
+      if (scrolling() || e.target.closest?.('header')) return
       const rect = canvas.getBoundingClientRect()
       hover.x = T.MathUtils.clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1, 1)
       hover.y = T.MathUtils.clamp(((e.clientY - rect.top) / rect.height) * 2 - 1, -1, 1)
