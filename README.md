@@ -10,7 +10,7 @@ My name turns into a pixel heart that appears on the computer screen. After the 
 
 Drag the computer or use the arrow keys to rotate it. Click it or press Enter to change the display. Press Home to restore its original angle.
 
-Scroll down to the bottom of a section or back up to its top. The page pauses for one second, then slides to the adjacent section over 1.45 seconds. Header links use the same timing, with one pause even when you skip several sections. Change direction or press Escape to interrupt the transition. Reduced motion turns off both the pause and the slide.
+Scroll down to the bottom of a section or back up to its top. The page pauses for 0.7 seconds, then slides to the adjacent section over 1.45 seconds. Header links use the same timing, with one pause even when you skip several sections. Change direction or press Escape to interrupt the transition. Reduced motion turns off both the pause and the slide.
 
 ## Selected work
 
@@ -47,7 +47,7 @@ Vercel builds each push to `main`, including merged pull requests. A successful 
 
 - **Three.js** renders the computer, keyboard and mouse. The model and camera are in `src/model.js` and `src/scene.js`. A still image replaces the 3D scene when WebGL 2 is unavailable.
 - **GSAP and ScrollTrigger** animate the opening sequence and section entrances. The timing is in `src/intro.js`, and `src/heart.js` defines the shared pixel pattern.
-- **Lenis** handles smooth scrolling. Navigation lives in `src/main.js`, the one-second pause in `src/section-hold.js`, and the section animations in `src/layers.js`. Lenis and ScrollTrigger share the GSAP ticker.
+- **Lenis** handles smooth scrolling. Navigation lives in `src/main.js`, the pause and slide timing in `src/section-hold.js`, and the section animations in `src/layers.js`. Lenis and ScrollTrigger share the GSAP ticker.
 - **Vite** bundles the site. The project walkthroughs and certificate gallery are in `src/projects.js` and `src/gallery.js`.
 
 ## Credits

@@ -1,4 +1,4 @@
-const HOLD_MS = 1000
+const HOLD_MS = 700
 const SLIDE_SECONDS = 1.45
 
 // Ease up to a steady speed, then mirror the ramp for a soft landing.
