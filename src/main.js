@@ -53,23 +53,34 @@ document.addEventListener('click', (e) => {
 header.addEventListener('focusout', (e) => {
   if (!header.contains(e.relatedTarget)) setMenu(false)
 })
-function go(hash, push = false) {
+let selectedSection = null
+function go(hash, link) {
   const dest = sections.find((el) => '#' + el.id === hash)
   if (!dest) return
   hold?.cancel()
   setMenu(false)
+  const finish = () => {
+    if (!link) return
+    if (location.hash !== hash) history.pushState(null, '', hash)
+    dest.setAttribute('tabindex', '-1')
+    dest.focus({ preventScroll: true })
+    dest.addEventListener('blur', () => dest.removeAttribute('tabindex'), { once: true })
+  }
+  if (hold && !motionPreference.matches && link && header.contains(link)) {
+    // Keep the chosen link highlighted while passing intermediate sections.
+    selectedSection = dest
+    status()
+    hold.navigate(dest, (arrived) => {
+      selectedSection = null
+      status()
+      if (arrived) finish()
+    })
+    return
+  }
   const target = Math.max(
     0,
     dest.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(dest).scrollMarginTop),
   )
-  const finish = () => {
-    if (push && location.hash !== hash) history.pushState(null, '', hash)
-    if (push) {
-      dest.setAttribute('tabindex', '-1')
-      dest.focus({ preventScroll: true })
-      dest.addEventListener('blur', () => dest.removeAttribute('tabindex'), { once: true })
-    }
-  }
   if (lenis && !motionPreference.matches) {
     const screens = Math.abs(target - window.scrollY) / innerHeight
     lenis.scrollTo(target, {
@@ -86,16 +97,18 @@ $$('a[href^="#"]').forEach((link) =>
   link.addEventListener('click', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
     e.preventDefault()
-    go(link.hash, true)
+    go(link.hash, link)
   }),
 )
 window.addEventListener('popstate', () => go(location.hash || '#home'))
 function status() {
   header.classList.toggle('pinned', window.scrollY > 48)
   const atEnd = innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3
-  const active = atEnd
-    ? sections.length - 1
-    : sections.findLastIndex((el) => el.getBoundingClientRect().top < innerHeight * 0.4)
+  const active = selectedSection
+    ? sections.indexOf(selectedSection)
+    : atEnd
+      ? sections.length - 1
+      : sections.findLastIndex((el) => el.getBoundingClientRect().top < innerHeight * 0.4)
   navLinks.forEach((link, i) => {
     if (i === active) link.setAttribute('aria-current', 'location')
     else link.removeAttribute('aria-current')

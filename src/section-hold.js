@@ -12,13 +12,11 @@ function slideEase(t) {
   return t < 0.5 ? progress : 1 - progress
 }
 
-// Only scroll gestures start a transition. Anchor navigation, focus,
-// history restoration and the scrollbar go straight to their destinations.
+// Scrolling and header links share one timer and one interruptible slide.
 export function sectionHold(lenis, sections, motion) {
   const descending = sections.slice(1)
   const ascending = [...descending].reverse()
-  let pendingDirection = 0
-  let timer
+  let pending = null
 
   // Each layer travels between the viewport bottom and the fixed header.
   // Clamp the short Contact footer to its actual resting position.
@@ -29,30 +27,36 @@ export function sectionHold(lenis, sections, motion) {
   }
 
   function cancel() {
-    if (!pendingDirection) return
+    if (!pending) return
+    const { timer, onFinish } = pending
     clearTimeout(timer)
-    pendingDirection = 0
+    pending = null
     lenis.reset()
+    onFinish?.(false)
   }
 
-  function slide(layer, direction, edge) {
+  function slide(direction, from, to, onFinish) {
+    const edge = from()
     const remaining = Math.abs(edge - window.scrollY)
-    pendingDirection = direction
+    const transition = { direction, onFinish }
+    pending = transition
     lenis.reset()
 
     function hold() {
-      // Let long sections scroll normally until their leading edge settles.
-      timer = setTimeout(() => {
-        if (pendingDirection !== direction) return
+      transition.timer = setTimeout(() => {
+        if (pending !== transition) return
         if (lenis.isStopped || motion.matches || document.hidden ||
-            Math.abs(window.scrollY - edge) > 1 || Math.abs(boundary(layer, direction) - edge) > 1) {
+            Math.abs(window.scrollY - edge) > 1 || Math.abs(from() - edge) > 1) {
           cancel()
           return
         }
-        lenis.scrollTo(boundary(layer, -direction), {
+        lenis.scrollTo(to(), {
           duration: SLIDE_SECONDS,
           easing: slideEase,
-          onComplete: () => { pendingDirection = 0 },
+          onComplete: () => {
+            pending = null
+            onFinish?.(true)
+          },
         })
       }, HOLD_MS)
     }
@@ -69,6 +73,19 @@ export function sectionHold(lenis, sections, motion) {
     }
   }
 
+  function navigate(section, onFinish) {
+    // Pause where the link was clicked, even when skipping several sections.
+    const start = window.scrollY
+    const target = () => boundary(section, -1)
+    const distance = target() - start
+    if (Math.abs(distance) <= 1) {
+      lenis.reset()
+      onFinish(true)
+      return
+    }
+    slide(Math.sign(distance), () => start, target, onFinish)
+  }
+
   function input({ event, deltaX, deltaY }) {
     if (motion.matches) return false
     if (lenis.isStopped || event.target.closest?.('[data-lenis-prevent]')) return
@@ -81,8 +98,8 @@ export function sectionHold(lenis, sections, motion) {
       return false
     }
     const direction = Math.sign(deltaY)
-    if (direction * pendingDirection < 0) cancel()
-    if (pendingDirection) {
+    if (pending && direction * pending.direction < 0) cancel()
+    if (pending) {
       // Repeated wheel ticks cannot restart the timer or queue another page.
       if (event.cancelable && deltaY !== 0) event.preventDefault()
       return false
@@ -93,20 +110,21 @@ export function sectionHold(lenis, sections, motion) {
     const position = window.scrollY
     const layer = layers.find((el) => direction * (boundary(el, direction) - position) >= -1)
     if (!layer) return
-    const edge = boundary(layer, direction)
-    const crossesEdge = (target) => direction * (target - edge) >= 0
+    const from = () => boundary(layer, direction)
+    const to = () => boundary(layer, -direction)
+    const crossesEdge = (target) => direction * (target - from()) >= 0
     if (event.type === 'touchend') {
       // Lenis calculates the inertial target after the final touch event.
       queueMicrotask(() => {
-        if (!pendingDirection && crossesEdge(lenis.targetScroll) && !lenis.isStopped) {
-          slide(layer, direction, edge)
+        if (!pending && crossesEdge(lenis.targetScroll) && !lenis.isStopped) {
+          slide(direction, from, to)
         }
       })
       return
     }
     if (!crossesEdge(lenis.targetScroll + deltaY)) return
     if (event.cancelable) event.preventDefault()
-    slide(layer, direction, edge)
+    slide(direction, from, to)
     return false
   }
 
@@ -122,5 +140,5 @@ export function sectionHold(lenis, sections, motion) {
     if (['Escape', 'Tab', 'Enter', 'Home', 'End'].includes(event.key)) cancel()
   })
   motion.addEventListener('change', cancel)
-  return { input, cancel }
+  return { input, cancel, navigate }
 }

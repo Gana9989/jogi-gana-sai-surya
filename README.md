@@ -10,7 +10,7 @@ My name turns into a pixel heart that appears on the computer screen. After the 
 
 Drag the computer or use the arrow keys to rotate it. Click it or press Enter to change the display. Press Home to restore its original angle.
 
-Scroll down to the bottom of a section or back up to its top. The page pauses for one second, then slides to the adjacent section over 1.45 seconds. Change direction or press Escape to interrupt the transition. Menu links skip the pause, and reduced motion turns off both the pause and the slide.
+Scroll down to the bottom of a section or back up to its top. The page pauses for one second, then slides to the adjacent section over 1.45 seconds. Header links use the same timing, with one pause even when you skip several sections. Change direction or press Escape to interrupt the transition. Reduced motion turns off both the pause and the slide.
 
 ## Selected work
 
