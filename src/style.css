@@ -273,8 +273,16 @@ nav [aria-current]:before {
 }
 @media (prefers-reduced-motion: no-preference) {
   .layer {
-    /* Give the current section a little extra travel before the next edge enters. */
-    padding-bottom: min(7svh, 80px);
+    /* Keep the next edge below the viewport at each section's resting position. */
+    min-height: calc(100dvh - 72px);
+  }
+  #home.layer {
+    min-height: 100dvh;
+  }
+  @media (max-width: 760px) {
+    .layer {
+      min-height: calc(100dvh - 66px);
+    }
   }
   .layer,
   footer {

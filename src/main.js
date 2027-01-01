@@ -5,6 +5,7 @@ import { buildProjects } from './projects'
 import { setUpTheme, buildCertificates } from './gallery'
 import { playIntro } from './intro'
 import { setupLayers } from './layers'
+import { sectionHold } from './section-hold'
 import './gallery.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -16,7 +17,15 @@ const header = $('header')
 const menu = $('.menu')
 const navLinks = $$('nav a')
 const sections = navLinks.map((a) => $(a.hash))
-const lenis = reduce ? null : new Lenis({ lerp: 0.075, wheelMultiplier: 0.88, smoothWheel: true })
+const lenis = reduce ? null : new Lenis({
+  lerp: 0.075,
+  wheelMultiplier: 0.88,
+  smoothWheel: true,
+  smoothKeyboard: true,
+  syncTouch: true,
+  virtualScroll: (data) => hold.input(data),
+})
+const hold = lenis && sectionHold(lenis, sections, motionPreference)
 if (lenis) {
   motionPreference.addEventListener('change', ({ matches }) => {
     lenis.options.smoothWheel = !matches
@@ -47,6 +56,7 @@ header.addEventListener('focusout', (e) => {
 function go(hash, push = false) {
   const dest = sections.find((el) => '#' + el.id === hash)
   if (!dest) return
+  hold?.cancel()
   setMenu(false)
   const target = Math.max(
     0,

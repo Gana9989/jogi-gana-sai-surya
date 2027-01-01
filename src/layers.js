@@ -15,8 +15,7 @@ export function setupLayers(sections) {
       sections.slice(0, -1).forEach((section, index) => {
         const next = sections[index + 1]
         const content = section.firstElementChild
-        const distance = () => Math.min(content.offsetHeight - (index === 0 ? bar : 0), available())
-        const linger = () => section.offsetHeight - content.offsetHeight
+        const distance = () => Math.min(section.offsetHeight - (index === 0 ? bar : 0), available())
         // The accordion and gallery buttons should stay easy to target while
         // their section settles. Keep their movement small and linear.
         const hasControls = section.id === 'about' || section.id === 'certificates'
@@ -25,14 +24,14 @@ export function setupLayers(sections) {
           defaults: { ease: 'none' },
           scrollTrigger: {
             trigger: next,
-            start: () => 'top ' + (bar + distance() + linger()) + 'px',
+            start: () => 'top ' + (bar + distance()) + 'px',
             end: 'top ' + bar + 'px',
             invalidateOnRefresh: true,
             scrub: true,
           },
         })
         exit.to(content, {
-          y: () => distance() * depth + (hasControls ? 0 : linger()),
+          y: () => distance() * depth,
           duration: 1,
           ease: hasControls ? 'none' : 'sine.out',
         }, 0)
@@ -45,8 +44,7 @@ export function setupLayers(sections) {
         }
       })
 
-      // Coordinate the entrances with the visible edge. No timers, snap
-      // points, or delayed reveals when reversing direction or following links.
+      // Entrances track the moving edge, independently of the hold timer.
       function enter(selector, offset) {
         const targets = gsap.utils.toArray(selector)
         if (!targets.length) return

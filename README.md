@@ -10,7 +10,7 @@ My name turns into a pixel heart that appears on the computer screen. After the 
 
 Drag the computer or use the arrow keys to rotate it. Click it or press Enter to change the display. Press Home to restore its original angle.
 
-As you scroll, the next section slides over the previous one. The names and links stay in the normal page flow. The motion in `src/layers.js` follows scroll progress in either direction and turns off with reduced motion. Lenis and ScrollTrigger use the same GSAP ticker. The browser moves the rendered computer during scrolling so the GPU can pause between interactions.
+Scroll down to the end of a section and it stays in place for one second before the next section slides over it. Scrolling back up or pressing Escape cancels the transition. Menu links skip the pause, and reduced motion turns off both the pause and the slide.
 
 ## Selected work
 
@@ -47,7 +47,7 @@ Vercel builds each push to `main`, including merged pull requests. A successful 
 
 - **Three.js** renders the computer, keyboard and mouse. The model and camera are in `src/model.js` and `src/scene.js`. A still image replaces the 3D scene when WebGL 2 is unavailable.
 - **GSAP and ScrollTrigger** animate the opening sequence and section entrances. The timing is in `src/intro.js`, and `src/heart.js` defines the shared pixel pattern.
-- **Lenis** handles smooth scrolling. Navigation and scroll behavior live in `src/main.js`.
+- **Lenis** handles smooth scrolling. Navigation lives in `src/main.js`, the one-second pause in `src/section-hold.js`, and the section animations in `src/layers.js`. Lenis and ScrollTrigger share the GSAP ticker.
 - **Vite** bundles the site. The project walkthroughs and certificate gallery are in `src/projects.js` and `src/gallery.js`.
 
 ## Credits
